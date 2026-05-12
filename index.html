@@ -97,7 +97,7 @@
     .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
 
     /* ── NAV ── */
-    nav {
+    .site-nav {
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 200;
@@ -110,21 +110,15 @@
       border-bottom: 3px solid var(--orange);
     }
 
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
-    .logo {
+    .nav-logo {
       display: flex;
       align-items: center;
       gap: .5rem;
       text-decoration: none;
       flex-shrink: 0;
     }
-    .logo svg { flex-shrink: 0; }
-    .logo-wordmark {
+    .nav-logo svg { flex-shrink: 0; }
+    .nav-logo-wordmark {
       font-family: var(--fh);
       font-size: 1.55rem;
       font-weight: 900;
@@ -135,10 +129,10 @@
     }
 
     .nav-links {
-      list-style: none;
       display: flex;
       align-items: center;
       gap: 2rem;
+      list-style: none;
     }
     .nav-links a {
       color: rgba(255,255,255,.65);
@@ -161,19 +155,40 @@
     }
     .nav-links .cta:hover { background: var(--orange-d) !important; }
 
-    .hamburger {
+    .nav-hamburger {
       display: none;
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
       padding: 4px;
+      background: none;
+      border: none;
+      outline: none;
     }
-    .hamburger span {
+    .nav-hamburger span {
       display: block;
       width: 24px;
       height: 2px;
       background: #fff;
       transition: all .2s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        inset: 64px 0 0 0;
+        background: var(--dark);
+        padding: 2rem 5%;
+        gap: 1.5rem;
+        align-items: flex-start;
+        z-index: 199;
+        overflow-y: auto;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links.open a { font-size: 1.1rem; }
+      .nav-hamburger { display: flex; }
     }
 
     /* ── HERO ── */
@@ -875,22 +890,6 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        inset: 60px 0 0 0;
-        background: var(--dark);
-        padding: 2rem 5%;
-        gap: 1.5rem;
-        align-items: flex-start;
-        z-index: 199;
-        overflow-y: auto;
-      }
-      .nav-links.open a { font-size: 1.1rem; }
 
       .hero-chain-bg { opacity: 0; }
       .hero-stats { flex-direction: column; width: 100%; }
@@ -923,31 +922,29 @@
 <body>
 
 <!-- ══ NAV ══ -->
-<nav id="nav">
-  <div class="nav-left">
-    <a href="#hero" class="logo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 100 115">
-        <polygon points="50,5 95,27.5 95,87.5 50,110 5,87.5 5,27.5" fill="#F38E32"/>
-        <circle cx="35" cy="38" r="10" fill="none" stroke="white" stroke-width="7"/>
-        <circle cx="35" cy="38" r="3" fill="white"/>
-        <circle cx="65" cy="77" r="10" fill="none" stroke="white" stroke-width="7"/>
-        <circle cx="65" cy="77" r="3" fill="white"/>
-        <rect x="38" y="42" width="24" height="31" rx="5" fill="white" transform="rotate(-35 50 57.5)"/>
-      </svg>
-      <span class="logo-wordmark">Hexabike</span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#services">Serwis rowerowy</a></li>
-      <li><a href="#ski">Serwis narciarski</a></li>
-      <li><a href="#storage">Przechowalnia</a></li>
-      <li><a href="#pricelist">Cennik</a></li>
-      <li><a href="#contact">Kontakt</a></li>
-      <li><a href="#contact" class="cta">Umów wizytę</a></li>
-    </ul>
-  </div>
-  <div class="hamburger" id="hamburger" aria-label="Menu" role="button">
+<nav class="site-nav">
+  <a href="#hero" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 115">
+      <polygon points="50,5 95,27.5 95,87.5 50,110 5,87.5 5,27.5" fill="#F38E32"/>
+      <circle cx="35" cy="38" r="10" fill="none" stroke="white" stroke-width="7"/>
+      <circle cx="35" cy="38" r="3" fill="white"/>
+      <circle cx="65" cy="77" r="10" fill="none" stroke="white" stroke-width="7"/>
+      <circle cx="65" cy="77" r="3" fill="white"/>
+      <rect x="38" y="42" width="24" height="31" rx="5" fill="white" transform="rotate(-35 50 57.5)"/>
+    </svg>
+    <span class="nav-logo-wordmark">Hexabike</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Serwis rowerowy</a></li>
+    <li><a href="#ski">Serwis narciarski</a></li>
+    <li><a href="#storage">Przechowalnia</a></li>
+    <li><a href="#pricelist">Cennik</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+    <li><a href="#contact" class="cta">Umów wizytę</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <!-- ══ HERO ══ -->
@@ -1380,30 +1377,12 @@
 </footer>
 
 <script>
-  // Mobile nav toggle
   const hamburger = document.getElementById('hamburger');
-  const navLinks  = document.getElementById('navLinks');
+  const navLinks = document.getElementById('navLinks');
   hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
   navLinks.querySelectorAll('a').forEach(a =>
     a.addEventListener('click', () => navLinks.classList.remove('open'))
   );
-
-  // Active nav link highlight on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const links    = document.querySelectorAll('.nav-links a:not(.cta)');
-
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        links.forEach(l => {
-          const active = l.getAttribute('href') === '#' + entry.target.id;
-          l.style.color = active ? 'var(--orange)' : '';
-        });
-      }
-    });
-  }, { threshold: 0.35 });
-
-  sections.forEach(s => io.observe(s));
 </script>
 </body>
 </html>
