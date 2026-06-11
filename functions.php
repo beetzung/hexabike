@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HEXABIKE_VERSION', '1.0.0' );
+define( 'HEXABIKE_VERSION', '1.0.1' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/acf-defaults.php';
@@ -101,7 +101,7 @@ function hexabike_fallback_nav( $location = 'primary' ) {
 			array( '#storage', __( 'Przechowalnia', 'hexabike' ) ),
 			array( '#pricelist', __( 'Cennik', 'hexabike' ) ),
 			array( '#contact', __( 'Kontakt', 'hexabike' ) ),
-			array( '#contact', __( 'Umów wizytę', 'hexabike' ), 'cta' ),
+			array( '#locations', __( 'Nasze lokalizacje', 'hexabike' ), 'cta' ),
 		),
 		'footer'  => array(
 			array( '#services', __( 'Serwis rowerowy', 'hexabike' ) ),

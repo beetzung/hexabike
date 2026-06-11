@@ -7,6 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+define( 'HEXABIKE_CONTENT_REVISION', 2 );
+
 /**
  * Default content matching legacy/index.html.
  */
@@ -15,12 +17,12 @@ function hexabike_default_field_values() {
 		'hero_eyebrow'       => 'Serwis Rowerowy & Narciarski · Warszawa',
 		'hero_headline'      => 'Jeździj<em>Lepiej.</em>Jedź Dalej.',
 		'hero_sub'           => 'Profesjonalny serwis rowerowy i narciarski w Warszawie. Trzy warsztaty, serwis mobilny i przechowalnia — wszystko czego potrzebuje Twój sprzęt.',
-		'hero_btn_primary'   => array( 'url' => '#contact', 'title' => 'Umów wizytę', 'target' => '' ),
+		'hero_btn_primary'   => array( 'url' => '#locations', 'title' => 'Nasze lokalizacje', 'target' => '' ),
 		'hero_btn_secondary' => array( 'url' => '#services', 'title' => 'Nasze usługi', 'target' => '' ),
 		'hero_stats'         => array(
 			array( 'stat_num' => '3', 'stat_label' => 'Warsztaty w Warszawie' ),
 			array( 'stat_num' => '8+', 'stat_label' => 'Lat doświadczenia' ),
-			array( 'stat_num' => '2K+', 'stat_label' => 'Naprawionych rowerów' ),
+			array( 'stat_num' => '10K+', 'stat_label' => 'Naprawionych rowerów' ),
 			array( 'stat_num' => 'mobilny', 'stat_label' => 'Dojeżdżamy do Ciebie' ),
 		),
 		'services_tag'       => 'Serwis Rowerowy',
@@ -83,7 +85,7 @@ function hexabike_default_field_values() {
 				'email'            => 'contact@hexabike.pl',
 				'is_mobile'        => true,
 				'coverage_heading' => 'Obszar obsługi',
-				'mobile_coverage'  => 'Dojeżdżamy do domu, biura lub szkoły na terenie całej Warszawy. Pełen zakres usług serwisowych bez konieczności transportu roweru.',
+				'mobile_coverage'  => 'Dojeżdżamy do domu, biura lub szkoły na terenie całej Warszawy. Pełen zakres usług serwisowych bez konieczności transportu roweru i sprzętu zimowego.',
 			),
 		),
 		'about_tag'          => 'Kim Jesteśmy',
@@ -91,15 +93,13 @@ function hexabike_default_field_values() {
 		'about_badge_num'    => '8+',
 		'about_badge_label'  => 'Lat na<br>rynku',
 		'about_paragraphs'   => array(
-			array( 'text' => 'Hexabike powstało z jednej prostej frustracji: dobre rowery zasługują na dobrych mechaników. Zaczęliśmy jako jednoosobowy warsztat i urośliśmy do miejsca, do którego wracają sezonowi rowerzyści z całej Warszawy.' ),
+			array( 'text' => 'Hexabike powstało z jednego prostego powodu: każdy rower zasługuje na dobrych mechaników. Zaczęliśmy jako jednoosobowy warsztat i urośliśmy do miejsca, do którego wracają sezonowi rowerzyści z całej Warszawy.' ),
 			array( 'text' => 'Czy przyjedziesz na stalowym turystycznym, czy na full-suspension trailowym — dostaniesz taką samą opiekę. Uczciwie, fachowo, bez wciskania zbędnych usług.' ),
 		),
 		'about_list'         => array(
-			array( 'item' => 'Mechanicy przeszkoleni przez producentów' ),
-			array( 'item' => 'Obsługujemy wszystkie główne marki' ),
-			array( 'item' => 'Specjaliści od e-bike' ),
+			array( 'item' => 'Profesjonalni mechanicy' ),
+			array( 'item' => 'Obsługujemy wszystkie rowery' ),
 			array( 'item' => 'Serwis mobilny na terenie całej Warszawy' ),
-			array( 'item' => 'Serwis tego samego dnia (w miarę dostępności)' ),
 		),
 		'ski_tag'            => 'Serwis Narciarski',
 		'ski_title'          => 'Narty &<br>Snowboard',
@@ -119,14 +119,12 @@ function hexabike_default_field_values() {
 			array( 'item' => 'Przechowywanie rowerów' ),
 			array( 'item' => 'Przechowywanie nart i desek' ),
 			array( 'item' => 'Serwis przed wydaniem' ),
-			array( 'item' => 'Ubezpieczone pomieszczenie' ),
 			array( 'item' => 'Elastyczne terminy' ),
-			array( 'item' => 'Odbiór osobisty' ),
 		),
 		'storage_prices_heading'   => 'Cennik Przechowalni',
 		'storage_prices'           => array(
-			array( 'name' => 'Magazynowanie sprzętu', 'price' => '5 zł / dzień' ),
-			array( 'name' => 'Wycena powypadkowa roweru', 'price' => 'od 400 zł' ),
+			array( 'name' => 'Magazynowanie roweru', 'price' => 'XI – IV' ),
+			array( 'name' => 'Magazynowanie nart', 'price' => 'V – X' ),
 		),
 		'storage_cta'              => array( 'url' => '#contact', 'title' => 'Zapytaj o dostępność', 'target' => '' ),
 		'pricelist_tag'            => 'Cennik',
@@ -139,15 +137,11 @@ function hexabike_default_field_values() {
 		'contact_blocks'           => array(
 			array(
 				'heading' => 'E-mail',
-				'content' => '<p><a href="mailto:contact@hexabike.pl">contact@hexabike.pl</a></p>',
-			),
-			array(
-				'heading' => 'Telefon ogólny',
-				'content' => '<p><a href="tel:+48607528739">+48 607 528 739</a></p>',
+				'content' => '<p><a href="mailto:contact@hexabike.pl">kontakt</a></p>',
 			),
 			array(
 				'heading' => 'Lokalizacje',
-				'content' => '<p>Wilanów — Zdrowa 8<br>Kabaty — Wąwozowa 2/1f<br>Stokłosy — Pasaż Ursynowski 3, U17</p>',
+				'content' => '<p>Wilanów — Zdrowa 8 · <a href="tel:+48607528739">+48 607 528 739</a><br>Kabaty — Wąwozowa 2/1f · <a href="tel:+48221263583">+48 221 263 583</a><br>Stokłosy — Pasaż Ursynowski 3, U17 · <a href="tel:+48607528739">+48 607 528 739</a></p>',
 			),
 			array(
 				'heading' => 'Godziny (Kabaty & Stokłosy)',
@@ -262,6 +256,32 @@ function hexabike_seed_acf_defaults() {
 	update_option( 'hexabike_acf_seeded', 1 );
 }
 add_action( 'acf/init', 'hexabike_seed_acf_defaults' );
+
+/**
+ * Re-apply default content when revision bumps (e.g. after syncing from main).
+ */
+function hexabike_maybe_apply_content_revision() {
+	if ( ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$stored = (int) get_option( 'hexabike_content_revision', 0 );
+	if ( $stored >= HEXABIKE_CONTENT_REVISION ) {
+		return;
+	}
+
+	$page_id = hexabike_front_page_id();
+	if ( ! $page_id ) {
+		return;
+	}
+
+	foreach ( hexabike_default_field_values() as $key => $value ) {
+		update_field( $key, $value, $page_id );
+	}
+
+	update_option( 'hexabike_content_revision', HEXABIKE_CONTENT_REVISION );
+}
+add_action( 'acf/init', 'hexabike_maybe_apply_content_revision', 20 );
 
 /**
  * Reset seed flag on theme switch so re-activation can re-seed empty pages.
