@@ -1,0 +1,9 @@
+.env
+.DS_Store
+.claude/
+*.log
+
+# Local WordPress (Docker volumes are named, not in repo)
+docker/extra-plugins/*
+!docker/extra-plugins/.gitkeep
+!docker/extra-plugins/README.md
