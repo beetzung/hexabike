@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HEXABIKE_VERSION', '1.0.1' );
+define( 'HEXABIKE_VERSION', '1.0.2' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/acf-defaults.php';

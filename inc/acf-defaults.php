@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HEXABIKE_CONTENT_REVISION', 2 );
+define( 'HEXABIKE_CONTENT_REVISION', 3 );
 
 /**
  * Default content matching legacy/index.html.
@@ -43,6 +43,11 @@ function hexabike_default_field_values() {
 				'badge'           => 'Wilanów',
 				'title'           => 'Hexabike Wilanów',
 				'address'         => "Zdrowa 8\nWarszawa",
+				'address_link'    => array(
+					'url'    => 'https://share.google/YA31ev3v75bWa70aD',
+					'title'  => 'Zdrowa 8, Warszawa',
+					'target' => '_blank',
+				),
 				'phone'           => array( 'url' => 'tel:+48607528739', 'title' => '+48 607 528 739', 'target' => '' ),
 				'is_mobile'       => false,
 				'hours_heading'   => 'Godziny otwarcia',
@@ -56,6 +61,11 @@ function hexabike_default_field_values() {
 				'badge'         => 'Ursynów · Kabaty',
 				'title'         => 'Hexabike Kabaty',
 				'address'       => "Wąwozowa 2/1f\nWarszawa",
+				'address_link'  => array(
+					'url'    => 'https://share.google/iQAYfQPx8QEYOzAqP',
+					'title'  => 'Wąwozowa 2/1f, Warszawa',
+					'target' => '_blank',
+				),
 				'phone'         => array( 'url' => 'tel:+48221263583', 'title' => '+48 221 263 583', 'target' => '' ),
 				'is_mobile'     => false,
 				'hours_heading' => 'Godziny otwarcia',
@@ -69,6 +79,11 @@ function hexabike_default_field_values() {
 				'badge'         => 'Ursynów · Stokłosy',
 				'title'         => 'Hexabike Stokłosy',
 				'address'       => "Pasaż Ursynowski 3\nlokal U17, Warszawa",
+				'address_link'  => array(
+					'url'    => 'https://share.google/L6hKnGrhA0koPLLL0',
+					'title'  => 'Pasaż Ursynowski 3, Warszawa',
+					'target' => '_blank',
+				),
 				'phone'         => array( 'url' => 'tel:+48607528739', 'title' => '+48 607 528 739', 'target' => '' ),
 				'is_mobile'     => false,
 				'hours_heading' => 'Godziny otwarcia',

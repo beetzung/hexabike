@@ -14,18 +14,26 @@ $locations = hexabike_repeater( 'locations_items' );
 	<div class="locations-grid">
 		<?php foreach ( $locations as $loc ) : ?>
 			<?php
-			$is_mobile  = ! empty( $loc['is_mobile'] );
-			$card_class = $is_mobile ? 'location-card mobile-card' : 'location-card';
-			$phone      = hexabike_row( $loc, 'phone', array() );
-			$hours      = is_array( $loc['hours'] ?? null ) ? $loc['hours'] : array();
+			$is_mobile    = ! empty( $loc['is_mobile'] );
+			$card_class   = $is_mobile ? 'location-card mobile-card' : 'location-card';
+			$phone        = hexabike_row( $loc, 'phone', array() );
+			$address      = hexabike_row( $loc, 'address' );
+			$address_link = hexabike_row( $loc, 'address_link', array() );
+			$hours        = is_array( $loc['hours'] ?? null ) ? $loc['hours'] : array();
 			?>
 			<div class="<?php echo esc_attr( $card_class ); ?>">
 				<span class="location-badge"><?php echo esc_html( hexabike_row( $loc, 'badge' ) ); ?></span>
 				<h3><?php echo esc_html( hexabike_row( $loc, 'title' ) ); ?></h3>
-				<?php if ( hexabike_row( $loc, 'address' ) ) : ?>
+				<?php if ( $address ) : ?>
 					<div class="location-detail">
 						<span class="icon">📍</span>
-						<p><?php echo nl2br( esc_html( hexabike_row( $loc, 'address' ) ) ); ?></p>
+						<p>
+							<?php if ( is_array( $address_link ) && ! empty( $address_link['url'] ) ) : ?>
+								<a href="<?php echo esc_url( $address_link['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo nl2br( esc_html( $address ) ); ?></a>
+							<?php else : ?>
+								<?php echo nl2br( esc_html( $address ) ); ?>
+							<?php endif; ?>
+						</p>
 					</div>
 				<?php endif; ?>
 				<?php if ( is_array( $phone ) && ! empty( $phone['url'] ) ) : ?>

@@ -433,6 +433,22 @@
                     "new_lines": "br"
                 },
                 {
+                    "key": "field_hexabike_loc_address_link",
+                    "label": "Link do mapy (adres)",
+                    "name": "address_link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Opcjonalnie — kliknięcie w adres otworzy tę stronę (np. Google Maps).",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array"
+                },
+                {
                     "key": "field_hexabike_loc_phone",
                     "label": "Telefon",
                     "name": "phone",
@@ -1505,5 +1521,5 @@
     "active": true,
     "description": "Pola jednostronicowej witryny Hexabike. Wymaga ACF Pro dla zagnieżdżonego cennika.",
     "show_in_rest": 0,
-    "modified": 1780076363
+    "modified": 1749686400
 }
